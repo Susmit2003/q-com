@@ -1,0 +1,95 @@
+.path-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0fdf4; // Light Green Background (Consistent with Subject Path)
+  overflow: hidden; // Prevents double scrollbars
+}
+
+.path-header {
+  padding: 1rem 1.5rem;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  position: sticky;
+  top: 0;
+  
+  h1 { 
+    margin: 0; 
+    font-size: 1.25rem; 
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: capitalize;
+  }
+
+  .back-btn { 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #4b5563;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #f3f4f6;
+      color: #111827;
+    }
+  }
+}
+
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+  
+  // Custom Scrollbar styling
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 4px;
+  }
+}
+
+.nodes-wrapper {
+  width: 100%;
+  max-width: 400px; // Matches mobile design constraints
+  display: flex;
+  flex-direction: column;
+  gap: 4rem; // Vertical spacing between Zig-Zag nodes
+  position: relative;
+  padding-bottom: 4rem; // Extra space at bottom
+}
+
+// --- ZIG-ZAG ALIGNMENT CLASSES ---
+// These match the logic in getAlignment()
+.node-row {
+  display: flex;
+  width: 100%;
+  
+  &.center { 
+    justify-content: center; 
+  }
+  
+  &.left { 
+    justify-content: flex-start; 
+    padding-left: 12%; // Shift node to the left side
+  }
+  
+  &.right { 
+    justify-content: flex-end; 
+    padding-right: 12%; // Shift node to the right side
+  }
+}

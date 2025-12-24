@@ -1,0 +1,26 @@
+<div class="path-container">
+  
+  <header class="path-header">
+    <button class="back-btn" (click)="goBack()">←</button>
+    <h1>{{ subjectName }} Journey</h1>
+  </header>
+
+  <div class="scroll-area">
+    <div class="nodes-wrapper">
+      <div *ngFor="let chapter of chapters; let i = index" 
+           class="node-row"
+           [ngClass]="getAlignment(chapter.orderIndex)">
+        
+        <app-path-node
+          [title]="chapter.title"
+          [progress]="chapter.progress"
+          [status]="chapter.status"
+          [position]="chapter.position"
+          (click)="onChapterClick(chapter.id)">
+        </app-path-node>
+
+      </div>
+    </div>
+  </div>
+
+</div>

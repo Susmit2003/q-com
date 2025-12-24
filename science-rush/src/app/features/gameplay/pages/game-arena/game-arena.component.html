@@ -1,0 +1,87 @@
+<div class="duo-wrapper">
+  
+  <header class="game-header">
+    <button class="icon-btn close" (click)="exit()">✕</button>
+    
+    <div class="progress-container">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" [style.width.%]="progressPercent">
+          <div class="highlight-shine"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="streak-counter" [class.on-fire]="streak >= 3">
+      🔥 {{ streak }}
+    </div>
+  </header>
+
+  <main class="game-board">
+    
+    <div class="question-section" @fadeSlide>
+      <div class="mascot-avatar" [attr.data-mood]="mascotState">
+        <img [src]="'assets/images/mascots/' + mascotState + '.svg'" alt="Mascot">
+      </div>
+      
+      <div class="speech-bubble">
+        <h1>{{ currentQ?.text }}</h1>
+      </div>
+    </div>
+
+    <div class="options-grid" *ngIf="status === 'PLAYING' || status === 'FEEDBACK'">
+      <button *ngFor="let opt of currentQ?.options"
+        class="option-card"
+        [class.selected]="selectedOptionId === opt.id"
+        [class.correct]="status === 'FEEDBACK' && opt.isCorrect"
+        [class.wrong]="status === 'FEEDBACK' && selectedOptionId === opt.id && !opt.isCorrect"
+        [class.dimmed]="status === 'FEEDBACK' && selectedOptionId !== opt.id && !opt.isCorrect"
+        (click)="selectOption(opt.id)"
+        [disabled]="status === 'FEEDBACK'">
+        
+        <span class="opt-key">{{ opt.id | slice:0:1 }}</span> <span class="opt-text">{{ opt.text }}</span>
+      </button>
+    </div>
+
+    <div class="summary-card" *ngIf="status === 'SUMMARY'" @fadeSlide>
+      <h2>Session Complete!</h2>
+      
+      <div class="stats-row">
+        <div class="stat-box xp">
+          <span class="label">XP Earned</span>
+          <span class="val">+{{ sessionScore }}</span>
+        </div>
+        <div class="stat-box acc">
+          <span class="label">Accuracy</span>
+          <span class="val">90%</span>
+        </div>
+      </div>
+
+      <button class="primary-btn wide" (click)="exit()">Continue</button>
+    </div>
+
+  </main>
+
+  <footer class="feedback-sheet" 
+          [class.visible]="status === 'FEEDBACK'"
+          [class.is-correct]="isCorrect"
+          [class.is-wrong]="!isCorrect">
+    
+    <div class="feedback-content">
+      <div class="icon-circle">
+        {{ isCorrect ? '✓' : '✕' }}
+      </div>
+      <div class="text-group">
+        <h3>{{ isCorrect ? 'Nicely done!' : 'Correct solution:' }}</h3>
+        <p *ngIf="!isCorrect">{{ currentQ?.explanation || 'See the correct answer above.' }}</p>
+      </div>
+    </div>
+
+    <button class="continue-btn" 
+            [class.btn-correct]="isCorrect" 
+            [class.btn-wrong]="!isCorrect"
+            (click)="continue()">
+      CONTINUE
+    </button>
+  </footer>
+
+</div>

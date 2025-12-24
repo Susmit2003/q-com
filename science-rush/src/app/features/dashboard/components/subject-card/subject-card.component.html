@@ -1,0 +1,25 @@
+<div class="card" [style.border-color]="subject.color">
+  <div class="card-header" [style.background-color]="subject.color"></div>
+  
+  <div class="card-body">
+    <img [src]="subject.icon" class="subject-icon" alt="{{subject.name}} Icon">
+    <h3>{{ subject.name }}</h3>
+    
+    <div class="progress-section">
+      <div class="score-row">
+        <span class="score-text" [style.color]="subject.color">
+          {{ progressPct | number:'1.0-0' }}% Mastery
+        </span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" 
+             [style.width.%]="progressPct" 
+             [style.background-color]="subject.color">
+           <div class="highlight"></div> 
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

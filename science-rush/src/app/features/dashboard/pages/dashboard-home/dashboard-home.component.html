@@ -1,0 +1,80 @@
+<div class="dashboard-layout">
+  
+  <div class="dashboard-container">
+    
+    <header class="dashboard-header">
+      <div class="header-text">
+        <h1 class="gradient-text">My Learning Path</h1>
+        <p class="streak-text">Keep your streak alive! 🔥</p>
+      </div>
+      
+      <div class="header-actions">
+        <app-button 
+          label="LOG OUT" 
+          type="outline" 
+          [fullWidth]="false" 
+          (btnClick)="onLogout()">
+        </app-button>
+      </div>
+    </header>
+
+    <div class="insight-section" *ngIf="insights$ | async as insight">
+      
+      <div class="insight-card status-card">
+        <h3>Current Status</h3>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="value">{{ insight.status.completion_avg }}%</span>
+            <span class="label">Completed</span>
+          </div>
+          <div class="stat">
+            <span class="value">{{ insight.status.recent_accuracy }}%</span>
+            <span class="label">Accuracy</span>
+          </div>
+          <div class="stat">
+            <span class="value">{{ insight.status.streak }} 🔥</span>
+            <span class="label">Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-card analysis-card">
+        <h3>Analysis</h3>
+        <ul class="analysis-list">
+          <li class="good">
+            <span class="icon">💪</span> 
+            Strongest: <strong>{{ insight.analysis.strongest_subject }}</strong>
+          </li>
+          <li class="bad">
+            <span class="icon">⚠️</span> 
+            Needs Focus: <strong>{{ insight.analysis.weak_topic }}</strong>
+          </li>
+          <li class="warn">
+            <span class="icon">📉</span> 
+            Memory Risk: <strong>{{ insight.analysis.decay_risk }}</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="insight-card action-card">
+        <h3>Next Step</h3>
+        <p class="context">{{ insight.recommendation.context }}</p>
+        <button class="action-btn" (click)="onSelectSubject(null)">
+          {{ insight.recommendation.label }} ➔
+        </button>
+      </div>
+
+    </div>
+
+    <div class="subject-grid">
+      <ng-container *ngIf="subjects$ | async as subjects">
+        <app-subject-card 
+          *ngFor="let subject of subjects" 
+          [subject]="subject"
+          (click)="onSelectSubject(subject.id)">
+        </app-subject-card>
+      </ng-container>
+    </div>
+
+  </div>
+</div>
